@@ -1,0 +1,52 @@
+version: "3.9"
+
+services:
+  # ── Main pipeline ────────────────────────────────────────────────────────────
+  tracker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: football-tracker:latest
+    container_name: football_tracker
+    volumes:
+      - ./data:/app/data
+      - ./assets:/app/assets
+    environment:
+      - CUDA_VISIBLE_DEVICES=0
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    command: >
+      run
+      --source /app/data/videos/input.mp4
+      --output /app/data/outputs/output.mp4
+      --weights yolov8n.pt
+
+  # ── NVIDIA Triton Inference Server ───────────────────────────────────────────
+  triton:
+    image: nvcr.io/nvidia/tritonserver:24.03-py3
+    container_name: triton_server
+    ports:
+      - "8000:8000"   # HTTP
+      - "8001:8001"   # gRPC
+      - "8002:8002"   # Metrics
+    volumes:
+      - ./triton/model_repository:/models
+    command: tritonserver --model-repository=/models --log-verbose=1
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/v2/health/ready"]
+      interval: 15s
+      timeout: 5s
+      retries: 5

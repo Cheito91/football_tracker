@@ -1,0 +1,31 @@
+# Manual keypoint annotation file for HomographyEstimator (method: manual)
+#
+# How to use
+# ----------
+# 1. Open your video in any image viewer and note the pixel coordinates
+#    (u = horizontal, v = vertical) of each visible field marking.
+# 2. Only include keypoints that are clearly visible in ALL frames or
+#    the first "reference" frame you plan to use.
+# 3. The names must match those defined in PitchTemplate.keypoints_world.
+#
+# Tip: Use `scripts/annotate_keypoints.py` for an interactive OpenCV tool
+# that lets you click keypoints on a frame and saves this YAML automatically.
+#
+# Available keypoint names (from pitch_template.py):
+#   corner_tl, corner_tr, corner_bl, corner_br
+#   endzone_left_top, endzone_left_bot, endzone_left_mid
+#   endzone_right_top, endzone_right_bot, endzone_right_mid
+#   midfield_top, midfield_bot, midfield_centre
+#   penalty_left, penalty_right
+
+# Example: replace the [u, v] values with your actual pixel measurements.
+corner_tl:         [120,  540]
+corner_tr:         [1160, 540]
+corner_bl:         [  0,  900]
+corner_br:         [1280, 900]
+midfield_top:      [640,  540]
+midfield_bot:      [640,  900]
+endzone_left_top:  [240,  540]
+endzone_left_bot:  [200,  900]
+endzone_right_top: [1040, 540]
+endzone_right_bot: [1080, 900]

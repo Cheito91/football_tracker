@@ -1,0 +1,55 @@
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+
+# ── Virtual environments ──────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+.env
+
+# ── IDE ───────────────────────────────────────────────────────────────────────
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# ── Model weights (large binaries – do NOT commit to git) ─────────────────────
+# The ONNX model is delivered separately via release / email attachment.
+# Export it yourself: football-tracker export --weights yolov8n.pt
+*.pt
+*.pth
+*.engine
+*.trt
+# Root-level ONNX files (exported artefacts)
+*.onnx
+# models/ directory: locally exported ONNX lives here
+models/
+# The Triton model binary must be placed manually:
+#   cp player_detector.onnx triton/model_repository/player_detector/1/model.onnx
+triton/model_repository/**/1/*.onnx
+
+# ── Data ──────────────────────────────────────────────────────────────────────
+data/videos/
+data/outputs/
+
+# ── Generated at runtime ──────────────────────────────────────────────────────
+assets/pitch_template.png
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
